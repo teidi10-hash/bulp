@@ -1,0 +1,78 @@
+<script type="text/javascript">
+  RED.nodes.registerType("smart-bulb", {
+    category: "dashboard",
+    color: "#a6bbcf",
+    defaults: {
+      group: { type: "ui_group", required: true },
+      order: { value: 0 },
+      width: { value: 0 },
+      height: { value: 0 },
+      name: { value: "" },
+      shape: { value: "classic" },
+      colorOn: { value: "#00FF00" },
+      colorOff: { value: "#444444" },
+      glowIntensity: { value: 20 },
+    },
+    inputs: 1,
+    outputs: 0,
+    icon: "light.svg",
+    label: function () {
+      return this.name || "smart-bulb";
+    },
+    oneditprepare: function () {
+      $("#node-input-size").elementSizer({
+        width: "#node-input-width",
+        height: "#node-input-height",
+        group: "#node-input-group",
+      });
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="smart-bulb">
+  <div class="form-row" id="template-row-group">
+    <label for="node-input-group"><i class="fa fa-table"></i> Група</label>
+    <input type="text" id="node-input-group" />
+  </div>
+  <div class="form-row" id="template-row-size">
+    <label><i class="fa fa-object-group"></i> Розмір</label>
+    <input type="hidden" id="node-input-width" />
+    <input type="hidden" id="node-input-height" />
+    <button class="editor-button" id="node-input-size"></button>
+  </div>
+  <hr />
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Назва тест </label>
+    <input type="text" id="node-input-name" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-shape"><i class="fa fa-cube"></i> Форма</label>
+    <select id="node-input-shape">
+      <option value="classic">Класична</option>
+      <option value="neon">Неон</option>
+      <option value="led">LED</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-colorOn"
+      ><i class="fa fa-paint-brush"></i> Колір Увімк.</label
+    >
+    <input type="color" id="node-input-colorOn" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-colorOff"
+      ><i class="fa fa-paint-brush"></i> Колір Вимк.</label
+    >
+    <input type="color" id="node-input-colorOff" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-glowIntensity"
+      ><i class="fa fa-sun-o"></i> Світіння</label
+    >
+    <input type="number" id="node-input-glowIntensity" placeholder="20" />
+  </div>
+</script>
+
+<script type="text/html" data-help-name="smart-bulb">
+  <p>Розумна лампочка для дашборду.</p>
+</script>
